@@ -509,6 +509,8 @@ body.menu-open nav{background:rgba(20,18,16,0.72);}
   -webkit-mask-image:none; mask-image:none;
 }
 .showreel-label{display:block; margin-top:13px; color:var(--muted); font:10px 'Space Mono',monospace; letter-spacing:.14em;}
+.showreel-play{margin-top:14px; padding:10px 18px; border:1px solid var(--accent); border-radius:100px; background:var(--glass); color:var(--text); font:600 14px 'Inter',sans-serif; cursor:pointer;}
+.showreel-play[hidden]{display:none;}
 @media(max-width:860px){
   .hero{min-height:auto; padding:112px 0 70px;}
   .hero-content{grid-template-columns:1fr; gap:34px;}
@@ -833,6 +835,7 @@ footer{
   transition:background 0.4s ease;
 }
 .cinema-overlay.active{background:rgba(10,8,7,0.86); pointer-events:auto;}
+#videos.cinema-active{z-index:60;}
 .video-slot.cinema-active{position:relative; z-index:62;}
 
 /* ===== CURSOR CUSTOMIZADO =====
@@ -1058,6 +1061,7 @@ body.custom-cursor [role="button"]{cursor:none;}
              muted loop playsinline preload="none" aria-hidden="true"
              width="1280" height="714"></video>
       <span class="showreel-label">SHOWREEL · ZORIEUQ MIRANDA</span>
+      <button class="showreel-play" id="showreelPlay" type="button" aria-label="Reproduzir showreel">▶ Reproduzir showreel</button>
     </div>
   </div>
 </section>
@@ -1916,11 +1920,13 @@ body.custom-cursor [role="button"]{cursor:none;}
     if(!cinemaOverlay) return;
     document.querySelectorAll('.video-slot.cinema-active').forEach(s => s.classList.remove('cinema-active'));
     slot.classList.add('cinema-active');
+    document.getElementById('videos')?.classList.add('cinema-active');
     cinemaOverlay.classList.add('active');
   }
   function fecharModoCinema(){
     if(!cinemaOverlay || !cinemaOverlay.classList.contains('active')) return;
     cinemaOverlay.classList.remove('active');
+    document.getElementById('videos')?.classList.remove('cinema-active');
     // A classe ficava presa no slot e o mantinha acima do resto da página.
     document.querySelectorAll('.video-slot.cinema-active').forEach(s => s.classList.remove('cinema-active'));
   }
@@ -2083,21 +2089,40 @@ body.custom-cursor [role="button"]{cursor:none;}
   }
 
   // ========== VIDEO DO HERO ==========
-  // O video so comeca a baixar depois que a pagina esta pronta. Ate la fica o
-  // poster, que e a mesma foto do teatro que ocupava este lugar antes — a capa
-  // aparece inteira no primeiro quadro e o video entra por cima quando chega.
-  // Sao 1,3 MB que nunca disputam banda com o que o visitante ve primeiro.
   const videoHero = document.getElementById('heroVideo');
-  if (videoHero && !reduceMotion) {
+  const showreelPlay = document.getElementById('showreelPlay');
+  if (videoHero && showreelPlay) {
+    let formatoAlternativo = false;
+    let iniciadoPelaPessoa = false;
+    let precisaClique = reduceMotion;
+    const iniciarVideo = () => {
+      if (!videoHero.getAttribute('src')) {
+        videoHero.src = videoHero.canPlayType('video/webm; codecs="vp9"') ? 'showreel.webm' : 'showreel.mp4';
+      }
+      videoHero.play().then(() => {
+        precisaClique = false;
+        showreelPlay.hidden = true;
+      }).catch(() => {
+        precisaClique = true;
+        showreelPlay.hidden = false;
+      });
+    };
+    showreelPlay.addEventListener('click', () => {
+      iniciadoPelaPessoa = true;
+      iniciarVideo();
+    });
+    videoHero.addEventListener('error', () => {
+      if (!formatoAlternativo && videoHero.getAttribute('src') === 'showreel.webm') {
+        formatoAlternativo = true;
+        videoHero.src = 'showreel.mp4';
+        if (!reduceMotion || iniciadoPelaPessoa) iniciarVideo();
+      } else {
+        precisaClique = true;
+        showreelPlay.hidden = false;
+      }
+    });
     const comecar = () => {
-      // WebM/VP9 onde da, MP4/H.264 no resto. Os dois pesam o mesmo (1,3 MB) e
-      // o navegador baixa so um; o MP4 existe porque o iOS nao le VP9 em toda
-      // versao, e e justamente de celular que a maioria vai chegar.
-      videoHero.src = videoHero.canPlayType('video/webm; codecs="vp9"')
-        ? 'showreel.webm' : 'showreel.mp4';
-      // Se o navegador recusar o autoplay, o poster continua no lugar e a capa
-      // fica exatamente como era antes do video.
-      videoHero.play().catch(() => {});
+      if (!reduceMotion) iniciarVideo();
     };
     if (document.readyState === 'complete') comecar();
     else window.addEventListener('load', comecar, {once:true});
@@ -2106,8 +2131,8 @@ body.custom-cursor [role="button"]{cursor:none;}
     // le o resto da pagina.
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(es => {
-        if (!videoHero.src) return;
-        if (es[0].isIntersecting) videoHero.play().catch(() => {});
+        if (!videoHero.getAttribute('src')) return;
+        if (es[0].isIntersecting && !precisaClique) iniciarVideo();
         else videoHero.pause();
       }, {threshold:0}).observe(videoHero);
     }
