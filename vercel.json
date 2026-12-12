@@ -65,6 +65,36 @@
       "has": [
         {
           "type": "host",
+          "value": "zmiranda.com"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "(?:ES|AD|MX|GT|HN|SV|NI|CR|PA|CU|DO|PR|CO|VE|EC|PE|BO|CL|AR|UY|PY|GQ)"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[Bb]ot|[Cc]rawler|[Ss]pider|facebookexternalhit|WhatsApp|Google-InspectionTool|Lighthouse).*"
+        }
+      ],
+      "status": 307,
+      "headers": {
+        "Location": "https://es.zmiranda.com/",
+        "Cache-Control": "no-store"
+      }
+    },
+    {
+      "src": "^/(?:index\\.html)?$",
+      "has": [
+        {
+          "type": "host",
           "value": "en.zmiranda.com"
         }
       ],
@@ -79,6 +109,16 @@
         }
       ],
       "dest": "/fr.html"
+    },
+    {
+      "src": "^/(?:index\\.html)?$",
+      "has": [
+        {
+          "type": "host",
+          "value": "es.zmiranda.com"
+        }
+      ],
+      "dest": "/es.html"
     },
     {
       "handle": "filesystem"
