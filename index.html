@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zorieuq Miranda | Content Marketing Specialist</title>
+<title>Zorieuq Miranda | Especialista em Marketing de Conteúdo</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://zourieuqmiranda.vercel.app/">
 <meta name="theme-color" content="#0B0A09">
-<meta name="description" content="Zorieuq Miranda — Content Marketing Specialist. Estratégia, vídeo e posicionamento para marcas e criadores que querem crescer com conteúdo.">
-<meta property="og:title" content="Zorieuq Miranda | Content Marketing Specialist">
+<meta name="description" content="Zorieuq Miranda — Especialista em Marketing de Conteúdo. Estratégia, vídeo e posicionamento para marcas e criadores que querem crescer com conteúdo.">
+<meta property="og:title" content="Zorieuq Miranda | Especialista em Marketing de Conteúdo">
 <meta property="og:description" content="Estratégia, vídeo e posicionamento para marcas e criadores que querem crescer com conteúdo.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zorieuq Miranda">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="900">
 <meta property="og:image:alt" content="Retrato de Zorieuq Miranda">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zorieuq Miranda | Content Marketing Specialist">
+<meta name="twitter:title" content="Zorieuq Miranda | Especialista em Marketing de Conteúdo">
 <meta name="twitter:description" content="Estratégia, vídeo e posicionamento para marcas e criadores que querem crescer com conteúdo.">
 <meta name="twitter:image" content="https://zourieuqmiranda.vercel.app/foto-zorieuq.jpg">
 <script type="application/ld+json">
@@ -27,7 +27,7 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Zorieuq Miranda",
-  "jobTitle": "Content Marketing Specialist",
+  "jobTitle": "Especialista em Marketing de Conteúdo",
   "url": "https://zourieuqmiranda.vercel.app/",
   "image": "https://zourieuqmiranda.vercel.app/foto-zorieuq.jpg",
   "email": "mailto:zorieuqmiranda@gmail.com",
@@ -40,7 +40,7 @@
     "Content Branding Gastronômico",
     "Mixagem de Áudio"
   ],
-  "description": "Content Marketing Specialist. Estratégia, vídeo e posicionamento para marcas e criadores que querem crescer com conteúdo."
+  "description": "Especialista em Marketing de Conteúdo. Estratégia, vídeo e posicionamento para marcas e criadores que querem crescer com conteúdo."
 }
 </script>
 <!-- O poster do hero e a primeira coisa que o visitante ve. Antes ele era um
@@ -499,7 +499,14 @@ body.menu-open nav{background:rgba(20,18,16,0.72);}
 .hero-content{display:grid; grid-template-columns:minmax(0, 0.70fr) minmax(0, 1.30fr); gap:clamp(28px,4vw,64px); align-items:center; text-shadow:none;}
 .hero-panel{max-width:none; padding:0; border:0; background:none; box-shadow:none;}
 .hero-panel::before{display:none;}
-.hero h1{max-width:12ch; font-size:clamp(2.4rem,4.1vw,4rem);}
+.hero-roles{display:grid;margin-top:.25em;font-size:.72em;line-height:1.14;}
+.hero-roles .gold{grid-area:1/1;opacity:0;transition:opacity .3s;text-wrap:balance;}
+.hero-roles .active{opacity:1;}
+@media(prefers-reduced-motion:reduce){
+  .hero-roles{gap:.5em;font-size:.49em;}
+  .hero-roles .gold{grid-area:auto;opacity:1;}
+}
+.hero h1{max-width:100%; font-size:clamp(2.4rem,4.1vw,4rem);}
 .hero-showreel{min-width:0; width:min(100%, 350px); justify-self:center;}
 .hero-showreel .hero-bg{
   position:static; display:block; width:100%; height:auto; aspect-ratio:9/16;
@@ -1046,7 +1053,13 @@ body.custom-cursor [role="button"]{cursor:none;}
 <section class="hero" id="top">
   <div class="wrap hero-content">
     <div class="hero-panel">
-      <h1 class="display">ZORIEUQ MIRANDA <span class="gold">Content Marketing Specialist</span></h1>
+      <h1 class="display"><span class="hero-name">ZORIEUQ MIRANDA</span>
+        <span class="hero-roles">
+          <span class="gold active">Especialista em Marketing de Conteúdo</span>
+          <span class="gold">Videomaker e Criador de Conteúdo</span>
+          <span class="gold">Editor de Vídeo e Fotógrafo</span>
+          <span class="gold">Social Media e Produtor Digital</span>
+        </span></h1>
       <div class="cta-row">
         <a href="#cases" class="btn-primary">Ver cases</a>
         <a href="#contato" class="btn-secondary">Falar comigo</a>
@@ -1895,8 +1908,16 @@ body.custom-cursor [role="button"]{cursor:none;}
     });
   }
   if(!reduceMotion){
-    const heroTitle = document.querySelector('.hero h1');
+    const heroTitle = document.querySelector('.hero-name');
     if(heroTitle) revelarTitulo(heroTitle);
+    const roles = document.querySelectorAll('.hero-roles .gold');
+    let current = 0;
+    if(roles.length > 1) setInterval(() => {
+      if(document.hidden) return;
+      roles[current].classList.remove('active');
+      current = (current + 1) % roles.length;
+      roles[current].classList.add('active');
+    }, 4000);
   }
 
   // ========== LINHA ANIMADA NOS TÍTULOS DE SEÇÃO ==========
