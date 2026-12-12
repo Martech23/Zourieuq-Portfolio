@@ -213,6 +213,7 @@ TRECHOS = [
     ('aria-label="Fechar"', 'aria-label="Close"', 'aria-label="Fermer"'),
     ('aria-label="Anterior"', 'aria-label="Previous"', 'aria-label="Précédent"'),
     ('aria-label="Próximo"', 'aria-label="Next"', 'aria-label="Suivant"'),
+    ('aria-label="Idiomas"', 'aria-label="Languages"', 'aria-label="Langues"'),
     ("Voltar ao topo", "Back to top", "Retour en haut"),
     ('alt="Minha Timeline ', 'alt="My timeline ', 'alt="Ma timeline '),
     ('alt="Timeline ', 'alt="Photo ', 'alt="Photo '),

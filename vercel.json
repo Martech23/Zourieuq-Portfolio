@@ -5,6 +5,66 @@
       "has": [
         {
           "type": "host",
+          "value": "zmiranda.com"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "(?:FR|GP|MQ|GF|RE|YT|NC|PF|PM|BL|MF|WF|MC|BE|LU|CH|SN|CI|ML|BF|NE|TG|BJ|GN|CG|CD|GA|CM|CF|TD|DJ|KM|MG|BI|MR|HT|MA|DZ|TN)"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[Bb]ot|[Cc]rawler|[Ss]pider|facebookexternalhit|WhatsApp|Google-InspectionTool|Lighthouse).*"
+        }
+      ],
+      "status": 307,
+      "headers": {
+        "Location": "https://fr.zmiranda.com/",
+        "Cache-Control": "no-store"
+      }
+    },
+    {
+      "src": "^/(?:index\\.html)?$",
+      "has": [
+        {
+          "type": "host",
+          "value": "zmiranda.com"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "(?:US|GB|IE|CA|AU|NZ|MT|GI|GG|JE|IM|JM|TT|BS|BB|BZ|GY|AG|DM|GD|KN|LC|VC|AI|BM|VG|VI|KY|FK|MS|TC|SH|GU|AS|MP|ZA|NG|GH|KE|UG|TZ|ZM|ZW|BW|NA|LS|SZ|MW|SL|LR|GM|RW|SS|MU|SC|SG|IN|PK|PH|FJ|PG|SB|VU|WS|TO|KI|TV|NR|PW|FM|MH|CK|NU)"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[Bb]ot|[Cc]rawler|[Ss]pider|facebookexternalhit|WhatsApp|Google-InspectionTool|Lighthouse).*"
+        }
+      ],
+      "status": 307,
+      "headers": {
+        "Location": "https://en.zmiranda.com/",
+        "Cache-Control": "no-store"
+      }
+    },
+    {
+      "src": "^/(?:index\\.html)?$",
+      "has": [
+        {
+          "type": "host",
           "value": "en.zmiranda.com"
         }
       ],

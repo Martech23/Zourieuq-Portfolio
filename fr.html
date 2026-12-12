@@ -772,6 +772,9 @@ picture{display:contents;}
 .contato p{color:var(--muted); max-width:50ch; margin:0 auto 36px;}
 .contato .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
 
+footer .idiomas{display:flex; justify-content:center; gap:4px; margin-top:8px;}
+footer .idiomas a{padding:10px 12px;}
+footer .idiomas a:hover, footer .idiomas a:focus-visible{color:var(--text);}
 footer{
   border-top:1px solid var(--glass-line-soft);
   padding:32px 24px; text-align:center; color:var(--muted); font-size:12px;
@@ -1458,7 +1461,15 @@ body.custom-cursor [role="button"]{cursor:none;}
   </div>
 </section>
 
-<footer>© 2026 Zorieuq Miranda • Vidéo et contenu</footer>
+<footer>
+  <div>© 2026 Zorieuq Miranda • Vidéo et contenu</div>
+  <!-- ?lang=pt evita o redirecionamento por país (ver vercel.json) -->
+  <div class="idiomas" role="navigation" aria-label="Langues">
+    <a href="https://zmiranda.com/?lang=pt" hreflang="pt-BR" lang="pt-BR">Português</a>
+    <a href="https://en.zmiranda.com/" hreflang="en" lang="en">English</a>
+    <a href="https://fr.zmiranda.com/" hreflang="fr" lang="fr">Français</a>
+  </div>
+</footer>
 
 <button class="back-to-top" id="backToTop" aria-label="Retour en haut">↑</button>
 
