@@ -223,7 +223,7 @@ nav{
   font-size:1.02rem; letter-spacing:0.02em; white-space:nowrap; z-index:52;
 }
 .nav-links{
-  display:flex; gap:24px; font-size:13.5px;
+  display:flex; gap:18px; font-size:13.5px;
   /* Um tom acima do --muted: sobre o fundo proprio da barra, o --muted dava
      4,32:1 — logo abaixo do minimo de 4,5:1 para texto pequeno. */
   color:#A79E8C;
@@ -257,37 +257,32 @@ nav{
 .hamburger[aria-expanded="true"] span:nth-child(2){opacity:0;}
 .hamburger[aria-expanded="true"] span:nth-child(3){transform:translate(-50%,-50%) rotate(-45deg);}
 
-/* A nav tem 9 links. Entre ~880px e ~1100px eles nao cabiam e empurravam a
-   largura do documento, criando rolagem horizontal — e era isso que fazia a
-   foto do teatro parecer nao cobrir a tela: a pagina ficava mais larga que a
-   janela e a secao terminava antes da borda. A nav agora compacta antes de
-   estourar, e so vira hamburguer quando nem compacta cabe. */
-/* A nav aperta em quatro estagios antes de desistir, para os 9 links ficarem
-   visiveis na versao web em vez de virarem hamburguer cedo demais. Cada faixa
-   foi medida: a largura minima em que os links ainda cabem e sempre ~40px
-   menor que o inicio da faixa, folga para diferencas de metrica da fonte. */
-@media(max-width:1200px){            /* cabem a partir de 1000px */
+/* A nav tem 9 links. Cada faixa abaixo foi medida no navegador: a largura de
+   viewport em que logo + links + "Falar agora" ainda cabem inteiros, com
+   folga para diferencas de metrica da fonte. Abaixo da ultima faixa nao ha
+   tamanho legivel em que os 9 caibam, e a barra vira hamburguer. */
+@media(max-width:1200px){            /* cabem a partir de ~1000px */
   .nav-links{gap:14px; font-size:12.5px;}
   .logo{font-size:0.92rem;}
   nav{padding:11px 11px 11px 20px; gap:14px;}
 }
-@media(max-width:1040px){            /* cabem a partir de 900px */
+@media(max-width:1040px){            /* cabem a partir de ~900px */
   .nav-links{gap:10px; font-size:11.5px;}
   .logo{font-size:0.84rem;}
   nav{padding:9px 9px 9px 16px; gap:10px;}
 }
-@media(max-width:940px){             /* cabem a partir de 828px */
+@media(max-width:940px){             /* cabem a partir de ~828px */
   .nav-links{gap:9px; font-size:11px;}
   .logo{font-size:0.80rem;}
   nav{padding:8px 8px 8px 14px; gap:9px;}
-  /* o "Falar agora" encolhe em vez de sumir: nenhum dos 9 links leva ao
-     contato, entao remove-lo tiraria o caminho de conversao da barra */
   .nav-cta{font-size:10.5px; padding:7px 12px;}
 }
 @media(max-width:860px){
   .nav-links, .nav-cta{display:none;}
   .hamburger{display:block;}
   nav{padding:10px 10px 10px 22px; gap:20px;}
+}
+}
 }
 
 /* ===== MENU MOBILE ===== */
@@ -1364,7 +1359,7 @@ body.custom-cursor [role="button"]{cursor:none;}
         <div class="car-slot"><picture><source type="image/webp" srcset="timeline-09-p.webp"><img data-grande="timeline-09.webp" data-grande-reserva="timeline-09.jpg" src="timeline-09-p.jpg" alt="Timeline 9" loading="lazy" width="436" height="436"></picture></div>
         <div class="car-slot"><picture><source type="image/webp" srcset="timeline-10-p.webp"><img data-grande="timeline-10.webp" data-grande-reserva="timeline-10.jpg" src="timeline-10-p.jpg" alt="Timeline 10" loading="lazy" width="436" height="545"></picture></div>
         <div class="car-slot"><picture><source type="image/webp" srcset="timeline-11-p.webp"><img data-grande="timeline-11.webp" data-grande-reserva="timeline-11.jpg" src="timeline-11-p.jpg" alt="Timeline 11" loading="lazy" width="436" height="582"></picture></div>
-        <div class="car-slot"><picture><source type="image/webp" srcset="timeline-12-p.webp"><img src="timeline-12-p.jpg" alt="Timeline 12" loading="lazy" width="436" height="581"></picture></div>
+        <div class="car-slot"><picture><source type="image/webp" srcset="timeline-12-p.webp"><img data-grande-reserva="timeline-12.jpg" src="timeline-12-p.jpg" alt="Timeline 12" loading="lazy" width="436" height="581"></picture></div>
         <div class="car-slot"><picture><source type="image/webp" srcset="timeline-13-p.webp"><img data-grande="timeline-13.webp" data-grande-reserva="timeline-13.jpg" src="timeline-13-p.jpg" alt="Timeline 13" loading="lazy" width="436" height="581"></picture></div>
         <div class="car-slot"><picture><source type="image/webp" srcset="photo-estudio-greenscreen-p.webp"><img data-grande="photo-estudio-greenscreen.webp" data-grande-reserva="photo-estudio-greenscreen.jpg" src="photo-estudio-greenscreen-p.jpg" alt="Timeline 14" loading="lazy" width="436" height="291"></picture></div>
         <div class="car-slot"><picture><source type="image/webp" srcset="photo-theatro-municipal-p.webp"><img data-grande="photo-theatro-municipal.webp" data-grande-reserva="photo-theatro-municipal.jpg" src="photo-theatro-municipal-p.jpg" alt="Timeline 15" loading="lazy" width="436" height="581"></picture></div>
@@ -1445,17 +1440,6 @@ body.custom-cursor [role="button"]{cursor:none;}
         <span class="d-num mono">50+</span>
         <span class="d-label">Criativos entregues em 5 dias</span>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="contato" id="contato">
-  <div class="wrap">
-    <h2>Vamos criar seu próximo vídeo?</h2>
-    <p>Disponível para projetos de produção audiovisual, gestão de conteúdo e parcerias de marca.</p>
-    <div class="cta-row">
-      <a href="mailto:zorieuqmiranda@gmail.com" class="btn-primary">Enviar E-mail</a>
-      <a href="https://wa.me/5511988946840" class="btn-secondary" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
 </section>
@@ -2122,12 +2106,13 @@ body.custom-cursor [role="button"]{cursor:none;}
   const videoHero = document.getElementById('heroVideo');
   const showreelPlay = document.getElementById('showreelPlay');
   if (videoHero && showreelPlay) {
-    let formatoAlternativo = false;
     let iniciadoPelaPessoa = false;
     let precisaClique = reduceMotion;
     const iniciarVideo = () => {
       if (!videoHero.getAttribute('src')) {
-        videoHero.src = videoHero.canPlayType('video/webm; codecs="vp9"') ? 'showreel-v3.webm' : 'showreel-v3.mp4';
+        // So MP4/H.264: reencodado, ficou menor que o VP9 equivalente (2,7 MB
+        // contra 3,0 MB) e toca em todo navegador, iOS incluido.
+        videoHero.src = 'showreel-v3.mp4';
       }
       videoHero.play().then(() => {
         precisaClique = false;
@@ -2142,14 +2127,8 @@ body.custom-cursor [role="button"]{cursor:none;}
       iniciarVideo();
     });
     videoHero.addEventListener('error', () => {
-      if (!formatoAlternativo && videoHero.getAttribute('src') === 'showreel-v3.webm') {
-        formatoAlternativo = true;
-        videoHero.src = 'showreel-v3.mp4';
-        if (!reduceMotion || iniciadoPelaPessoa) iniciarVideo();
-      } else {
-        precisaClique = true;
-        showreelPlay.hidden = false;
-      }
+      precisaClique = true;
+      showreelPlay.hidden = false;
     });
     const comecar = () => {
       if (!reduceMotion) iniciarVideo();
