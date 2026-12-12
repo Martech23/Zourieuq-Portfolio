@@ -1,0 +1,27 @@
+{
+  "routes": [
+    {
+      "src": "^/(?:index\\.html)?$",
+      "has": [
+        {
+          "type": "host",
+          "value": "en.zmiranda.com"
+        }
+      ],
+      "dest": "/en.html"
+    },
+    {
+      "src": "^/(?:index\\.html)?$",
+      "has": [
+        {
+          "type": "host",
+          "value": "fr.zmiranda.com"
+        }
+      ],
+      "dest": "/fr.html"
+    },
+    {
+      "handle": "filesystem"
+    }
+  ]
+}
