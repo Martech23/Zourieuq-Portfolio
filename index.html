@@ -46,7 +46,7 @@
 <!-- O poster do hero e a primeira coisa que o visitante ve. Antes ele era um
      <img fetchpriority="high">; como poster de video ele perde essa prioridade,
      e o preload devolve. -->
-<link rel="preload" as="image" href="showreel-poster-v2.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="showreel-poster-v3.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono&family=Inter:wght@400;600&display=swap">
@@ -1071,7 +1071,7 @@ body.custom-cursor [role="button"]{cursor:none;}
       </dl>
     </div>
     <div class="hero-showreel" aria-label="Showreel dos trabalhos de Zorieuq Miranda">
-      <video class="hero-bg" id="heroVideo" poster="showreel-poster-v2.jpg"
+      <video class="hero-bg" id="heroVideo" poster="showreel-poster-v3.jpg"
              muted loop playsinline preload="none" aria-hidden="true"
              width="720" height="1280"></video>
       <span class="showreel-label">SHOWREEL · ZORIEUQ MIRANDA</span>
@@ -2127,7 +2127,7 @@ body.custom-cursor [role="button"]{cursor:none;}
     let precisaClique = reduceMotion;
     const iniciarVideo = () => {
       if (!videoHero.getAttribute('src')) {
-        videoHero.src = videoHero.canPlayType('video/webm; codecs="vp9"') ? 'showreel-v2.webm' : 'showreel-v2.mp4';
+        videoHero.src = videoHero.canPlayType('video/webm; codecs="vp9"') ? 'showreel-v3.webm' : 'showreel-v3.mp4';
       }
       videoHero.play().then(() => {
         precisaClique = false;
@@ -2142,9 +2142,9 @@ body.custom-cursor [role="button"]{cursor:none;}
       iniciarVideo();
     });
     videoHero.addEventListener('error', () => {
-      if (!formatoAlternativo && videoHero.getAttribute('src') === 'showreel-v2.webm') {
+      if (!formatoAlternativo && videoHero.getAttribute('src') === 'showreel-v3.webm') {
         formatoAlternativo = true;
-        videoHero.src = 'showreel-v2.mp4';
+        videoHero.src = 'showreel-v3.mp4';
         if (!reduceMotion || iniciadoPelaPessoa) iniciarVideo();
       } else {
         precisaClique = true;
