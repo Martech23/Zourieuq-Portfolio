@@ -709,17 +709,28 @@ picture{display:contents;}
   box-shadow:0 22px 55px -26px rgba(98,181,188,0.75);
 }
 .video-slot iframe{width:100%; height:100%; border:0;}
+.video-slot img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+/* Quase todos os videos sao verticais (Shorts): cartao 9:16 com o nome embaixo. */
+.video-carousel .video-item{flex:0 0 auto; width:214px; margin:0;}
+.video-carousel .video-slot{width:100%; aspect-ratio:9/16;}
+.video-carousel .yt-play-btn{width:46px; height:46px;}
+.video-item figcaption{padding:12px 4px 0; font:500 15.5px/1.35 'Space Grotesk',sans-serif;}
+#videos .car-btn{margin-bottom:42px;}
+.video-destaque{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:36px; align-items:center; margin:44px 54px 0;}
+.video-destaque .video-slot{width:100%;}
+.video-destaque h3{font:700 1.5rem/1.25 'Space Grotesk',sans-serif; margin:0 0 10px;}
+.video-destaque p{color:#A79E8C; margin:0 0 22px;}
+.video-destaque .btn-secondary{display:inline-block;}
 .yt-facade{
   position:absolute; inset:0; width:100%; height:100%;
-  background-size:cover; background-position:center;
   display:flex; align-items:center; justify-content:center;
 }
 .yt-facade::before{
   content:""; position:absolute; inset:0;
-  background:linear-gradient(160deg, rgba(98,181,188,0.28), rgba(10,8,7,0.42));
+  background:linear-gradient(180deg, rgba(10,8,7,0.08) 50%, rgba(10,8,7,0.45));
   transition:background 0.25s ease;
 }
-.video-slot:hover .yt-facade::before{background:linear-gradient(160deg, rgba(98,181,188,0.12), rgba(10,8,7,0.22));}
+.video-slot:hover .yt-facade::before{background:rgba(10,8,7,0);}
 .yt-play-btn{
   position:relative; z-index:1; width:54px; height:54px; border-radius:50%;
   background:linear-gradient(100deg, #D2F3EE, #85CED1 50%, #62B5BC);
@@ -737,7 +748,8 @@ picture{display:contents;}
 @media(max-width:600px){
   #videos .car-btn{display:none;}
   .video-carousel{flex:1; min-width:0; margin:0 -24px; padding-left:24px; padding-right:24px; scroll-padding:0 24px; gap:14px;}
-  .video-slot{width:78vw;}
+  .video-carousel .video-item{width:60vw;}
+  .video-destaque{grid-template-columns:minmax(0,1fr); gap:20px; margin:36px 0 0;}
 }
 
 /* ===== THUMBDESIGNER ===== */
@@ -1336,24 +1348,62 @@ body.menu-open .back-to-top{opacity:0; visibility:hidden;}
 <section id="videos">
   <div class="wrap">
     <span class="eyebrow">Portafolio</span>
-    <h2 class="section-title">Grabaciones y Contenido Patrocinado</h2>
+    <h2 class="section-title">Videos y publicidad</h2>
+    <p class="lede">Publicidad, coberturas y contenido para marcas y creadores.</p>
 
     <div class="carousel-wrap">
       <button class="car-btn car-prev-video" aria-label="Anterior">‹</button>
       <div class="carousel video-carousel" id="videoGridCinegrafista">
-        <div class="video-slot" data-yt-id="EfmYnEurwkc"></div>
-        <div class="video-slot" data-yt-id="VzI9adx2wss"></div>
-        <div class="video-slot" data-yt-id="LnlvN42nki0"></div>
-        <div class="video-slot" data-yt-id="iPfRfkSLmB0"></div>
-        <div class="video-slot" data-yt-id="oDEey--M8rY"></div>
-        <div class="video-slot" data-yt-id="fBYvaqQppGQ"></div>
-        <div class="video-slot" data-yt-id="zFNDnOxV_so"></div>
-        <div class="video-slot" data-yt-id="3jr89cIDB0g"></div>
-        <div class="video-slot" data-yt-id="8ZHy5_CKb_Y"></div>
-        <div class="video-slot" data-yt-id="DPfi2gKOcYY"></div>
-        <div class="video-slot" data-yt-id="0IorXjMkQfA"></div>
+        <figure class="video-item">
+          <div class="video-slot" data-yt-id="LnlvN42nki0"><img src="video-LnlvN42nki0.webp" alt="" loading="lazy" width="480" height="853"></div>
+          <figcaption>Publicidad Lacta</figcaption>
+        </figure>
+        <figure class="video-item">
+          <div class="video-slot" data-yt-id="VzI9adx2wss"><img src="video-VzI9adx2wss.webp" alt="" loading="lazy" width="480" height="853"></div>
+          <figcaption>MB en el Campeonato Paulista de Automovilismo</figcaption>
+        </figure>
+        <figure class="video-item">
+          <div class="video-slot" data-yt-id="iPfRfkSLmB0"><img src="video-iPfRfkSLmB0.webp" alt="" loading="lazy" width="480" height="853"></div>
+          <figcaption>Backstage de Felipe Araújo</figcaption>
+        </figure>
+        <figure class="video-item">
+          <div class="video-slot" data-yt-id="zFNDnOxV_so"><img src="video-zFNDnOxV_so.webp" alt="" loading="lazy" width="360" height="640"></div>
+          <figcaption>Publicidad Manual</figcaption>
+        </figure>
+        <figure class="video-item">
+          <div class="video-slot" data-yt-id="oDEey--M8rY"><img src="video-oDEey--M8rY.webp" alt="" loading="lazy" width="480" height="853"></div>
+          <figcaption>Anuncios de Renata Pacheco</figcaption>
+        </figure>
+        <figure class="video-item">
+          <div class="video-slot" data-yt-id="EfmYnEurwkc"><img src="video-EfmYnEurwkc.webp" alt="" loading="lazy" width="480" height="853"></div>
+          <figcaption>24H Food EE. UU.</figcaption>
+        </figure>
+        <figure class="video-item">
+          <div class="video-slot" data-yt-id="fBYvaqQppGQ"><img src="video-fBYvaqQppGQ.webp" alt="" loading="lazy" width="480" height="853"></div>
+          <figcaption>Colab Almanaque SOS</figcaption>
+        </figure>
+        <figure class="video-item">
+          <div class="video-slot" data-yt-id="3jr89cIDB0g"><img src="video-3jr89cIDB0g.webp" alt="" loading="lazy" width="480" height="853"></div>
+          <figcaption>Anuncios de GuiTank</figcaption>
+        </figure>
+        <figure class="video-item">
+          <div class="video-slot" data-yt-id="8ZHy5_CKb_Y"><img src="video-8ZHy5_CKb_Y.webp" alt="" loading="lazy" width="480" height="853"></div>
+          <figcaption>Receta GuiTank: Hot Dog</figcaption>
+        </figure>
+        <figure class="video-item">
+          <div class="video-slot" data-yt-id="DPfi2gKOcYY"><img src="video-DPfi2gKOcYY.webp" alt="" loading="lazy" width="480" height="853"></div>
+          <figcaption>Más anuncios de GuiTank</figcaption>
+        </figure>
       </div>
       <button class="car-btn car-next-video" aria-label="Siguiente">›</button>
+    </div>
+    <div class="video-destaque video-item">
+      <div class="video-slot" data-yt-id="0IorXjMkQfA"><img src="video-0IorXjMkQfA.webp" alt="" loading="lazy" width="960" height="540"></div>
+      <div>
+        <h3>¡Lo que aún no te han contado sobre Busca Busca!</h3>
+        <p>Video completo en el canal de YouTube.</p>
+        <a href="https://www.youtube.com/@ZorieuqMiranda" target="_blank" rel="noopener" class="btn-secondary">Ver más en YouTube</a>
+      </div>
     </div>
     <noscript>
       <p class="lede" style="margin-top:24px;">
@@ -1552,17 +1602,17 @@ body.menu-open .back-to-top{opacity:0; visibility:hidden;}
     const videoId = slot.dataset.ytId;
     const facade = document.createElement('div');
     facade.className = 'yt-facade';
-    facade.style.backgroundImage = `url(https://i.ytimg.com/vi/${videoId}/hqdefault.jpg)`;
     facade.innerHTML = '<span class="yt-play-btn" aria-hidden="true"></span>';
     slot.appendChild(facade);
     slot.setAttribute('role', 'button');
     slot.setAttribute('tabindex', '0');
-    slot.setAttribute('aria-label', 'Reproducir video');
+    const titulo = slot.closest('.video-item').querySelector('figcaption, h3').textContent.trim();
+    slot.setAttribute('aria-label', 'Reproducir video' + ': ' + titulo);
 
     function loadVideo(){
       const iframe = document.createElement('iframe');
       iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`;
-      iframe.title = 'Video de Zorieuq Miranda en YouTube';
+      iframe.title = titulo;
       iframe.loading = 'lazy';
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
