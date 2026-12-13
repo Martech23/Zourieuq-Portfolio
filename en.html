@@ -706,9 +706,6 @@ picture{display:contents;}
   box-shadow:0 22px 55px -26px rgba(98,181,188,0.75);
 }
 .video-slot iframe{width:100%; height:100%; border:0;}
-/* Enquanto o iframe toca, os eventos de mouse ficam presos dentro dele: o
-   cursor "PLAY" congelaria numa posicao antiga, entao ele e desativado. */
-.video-slot.is-playing{cursor:default;}
 .yt-facade{
   position:absolute; inset:0; width:100%; height:100%;
   background-size:cover; background-position:center;
@@ -848,56 +845,6 @@ footer{
 #videos.cinema-active{z-index:60;}
 .video-slot.cinema-active{position:relative; z-index:62;}
 
-/* ===== CURSOR CUSTOMIZADO =====
-   O cursor nativo so e escondido depois que o JS confirma que o substituto
-   esta ativo (classe .custom-cursor no body). Sem isso, uma falha de JS ou um
-   redimensionamento de janela deixaria a pagina sem cursor nenhum.
-   O z-index fica acima da foto ampliada (100) e do pop-up de saida (120). */
-body.custom-cursor,
-body.custom-cursor a, body.custom-cursor button, body.custom-cursor input,
-body.custom-cursor .thumb-card, body.custom-cursor .case,
-body.custom-cursor [role="button"]{cursor:none;}
-/* A opacidade troca sem transicao de proposito: o ponto precisa estar visivel
-   no mesmo instante em que o cursor nativo some, senao sobra um piscar sem
-   cursor nenhum. As transicoes de tamanho, do estado :hover, ficam. */
-.cursor-dot{
-  position:fixed; z-index:130; pointer-events:none;
-  width:22px; height:27px;
-  background:var(--accent);
-  clip-path:polygon(0 0, 0 88%, 27% 65%, 45% 100%, 61% 93%, 43% 59%, 80% 59%);
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,0.85));
-  opacity:0;
-}
-.cursor-ring{
-  position:fixed; z-index:130; pointer-events:none;
-  width:34px; height:34px; border-radius:50%;
-  border:1px solid rgba(133,206,209,0.6);
-  transform:translate(-50%,-50%); opacity:0;
-  transition:width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
-}
-.cursor-dot.show{opacity:1;}
-.cursor-ring.hover{width:52px; height:52px; border-color:var(--iris-1);}
-@media(max-width:900px){ .cursor-dot, .cursor-ring{display:none;} }
-@media (prefers-reduced-motion: reduce){
-  .cursor-dot, .cursor-ring{display:none;}
-  body{cursor:auto;}
-}
-
-/* ===== CURSOR "PLAY" SOBRE OS VIDEOS ===== */
-.play-cursor{
-  position:fixed; z-index:70; pointer-events:none;
-  width:62px; height:62px; border-radius:50%;
-  background:linear-gradient(100deg, #D2F3EE, #85CED1 50%, #62B5BC);
-  color:var(--ink);
-  display:flex; align-items:center; justify-content:center;
-  font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.08em;
-  transform:translate(-50%,-50%) scale(0);
-  transition:transform 0.18s ease;
-  box-shadow:0 8px 30px rgba(133,206,209,0.6);
-}
-.play-cursor.show{transform:translate(-50%,-50%) scale(1);}
-@media(max-width:900px){ .play-cursor{display:none;} }
-
 /* ===== REVELACAO AO ROLAR =====
    O estado escondido so vale quando ha JS para revela-lo de novo — por isso
    depende de .js no <html>. Sem JS o conteudo aparece normalmente. */
@@ -1007,11 +954,8 @@ body.custom-cursor [role="button"]{cursor:none;}
 </div>
 <div class="grain"></div>
 <div class="scroll-progress" id="scrollProgress"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-<div class="cursor-dot" id="cursorDot"></div>
 <div class="shutter-flash" id="shutterFlash"></div>
 <div class="cinema-overlay" id="cinemaOverlay"></div>
-<div class="play-cursor" id="playCursor">▶ PLAY</div>
 
 <header>
   <nav>
@@ -1597,21 +1541,6 @@ body.custom-cursor [role="button"]{cursor:none;}
   ligarCarrossel('carousel-fotos', '.car-prev-foto', '.car-next-foto');
   ligarCarrossel('videoGridCinegrafista', '.car-prev-video', '.car-next-video');
 
-  // ========== CURSOR "PLAY" SOBRE OS VÍDEOS ==========
-  const playCursor = document.getElementById('playCursor');
-  document.querySelectorAll('.video-slot').forEach(slot => {
-    slot.addEventListener('mouseenter', () => {
-      if (slot.classList.contains('is-playing')) return;
-      playCursor.classList.add('show');
-    });
-    slot.addEventListener('mouseleave', () => playCursor.classList.remove('show'));
-    slot.addEventListener('mousemove', (e) => {
-      if (slot.classList.contains('is-playing')) return;
-      playCursor.style.left = e.clientX + 'px';
-      playCursor.style.top = e.clientY + 'px';
-    });
-  });
-
   // ========== YOUTUBE FACADE (carrega o player só no clique) ==========
   document.querySelectorAll('.video-slot[data-yt-id]').forEach(slot => {
     const videoId = slot.dataset.ytId;
@@ -1638,7 +1567,6 @@ body.custom-cursor [role="button"]{cursor:none;}
       slot.removeAttribute('tabindex');
       slot.removeAttribute('aria-label');
       slot.classList.add('is-playing');
-      playCursor.classList.remove('show');
       ativarModoCinema(slot);
     }
 
@@ -1826,69 +1754,6 @@ body.custom-cursor [role="button"]{cursor:none;}
   } else {
     counters.forEach(c => { c.textContent = c.dataset.target + (c.dataset.suffix || ''); });
   }
-
-  // ========== CURSOR CUSTOMIZADO ==========
-  const cursorDot = document.getElementById('cursorDot');
-  const cursorRing = document.getElementById('cursorRing');
-  const telaGrande = window.matchMedia('(min-width:901px)');
-  let cursorPronto = false, cursorVisivel = false;
-
-  // O cursor nativo so some no instante em que o substituto aparece na tela, e
-  // volta assim que ele some. Assim nunca existe um momento com cursor:none e
-  // nenhum ponto visivel — nem no primeiro carregamento, nem apos redimensionar.
-  function mostrarCursor(){
-    if(cursorVisivel) return;
-    cursorVisivel = true;
-    cursorDot.classList.add('show');
-    cursorRing.classList.add('show');
-    document.body.classList.add('custom-cursor');
-  }
-  function esconderCursor(){
-    cursorVisivel = false;
-    cursorDot.classList.remove('show');
-    cursorRing.classList.remove('show');
-    document.body.classList.remove('custom-cursor');
-  }
-
-  function ligarCursor(){
-    if(cursorPronto || reduceMotion || !telaGrande.matches || !cursorDot || !cursorRing) return;
-    cursorPronto = true;
-
-    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
-
-    document.addEventListener('mousemove', (e) => {
-      if(!telaGrande.matches) return;
-      mouseX = e.clientX; mouseY = e.clientY;
-      cursorDot.style.left = mouseX + 'px';
-      cursorDot.style.top = mouseY + 'px';
-      mostrarCursor();
-    });
-    document.addEventListener('mouseleave', esconderCursor);
-    (function animateRing(){
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      cursorRing.style.left = ringX + 'px';
-      cursorRing.style.top = ringY + 'px';
-      requestAnimationFrame(animateRing);
-    })();
-
-    document.querySelectorAll('a, button, .thumb-card, .case, [role="button"]').forEach(el => {
-      el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
-      el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
-    });
-    document.querySelectorAll('.video-slot').forEach(slot => {
-      slot.addEventListener('mouseenter', () => { cursorDot.style.opacity = '0'; cursorRing.style.opacity = '0'; });
-      slot.addEventListener('mouseleave', () => { cursorDot.style.opacity = ''; cursorRing.style.opacity = ''; });
-    });
-  }
-
-  ligarCursor();
-  // Ao redimensionar de tela estreita para larga o cursor precisa ser (re)ativado,
-  // senão a página ficaria sem cursor nenhum.
-  telaGrande.addEventListener('change', (e) => {
-    if(e.matches) ligarCursor();
-    else esconderCursor();
-  });
 
   // ========== HERO — REVELAÇÃO PALAVRA POR PALAVRA ==========
   // Preserva a classe .gold de cada trecho e mantém espaços reais entre as
