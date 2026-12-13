@@ -510,9 +510,9 @@ body.menu-open nav{background:rgba(20,18,16,0.72);}
 .hero h1{max-width:100%; font-size:clamp(2.4rem,4.1vw,4rem);}
 .hero-showreel{min-width:0; width:min(100%, 350px); justify-self:center;}
 /* No desktop o video 9:16 encolhe com a altura da janela para caber inteiro na
-   primeira tela: 190px = menu + respiro + legenda do showreel. */
+   primeira tela: 165px = menu + respiro. */
 @media(min-width:861px){
-  .hero-showreel{width:clamp(220px, calc((100vh - 190px) * 9 / 16), 350px);}
+  .hero-showreel{width:clamp(220px, calc((100vh - 165px) * 9 / 16), 350px);}
 }
 .hero-showreel .hero-bg{
   position:static; display:block; width:100%; height:auto; aspect-ratio:9/16;
@@ -521,7 +521,6 @@ body.menu-open nav{background:rgba(20,18,16,0.72);}
   filter:saturate(1.16) contrast(1.04) brightness(1.04);
   -webkit-mask-image:none; mask-image:none;
 }
-.showreel-label{display:block; margin-top:13px; color:var(--muted); font:10px 'Space Mono',monospace; letter-spacing:.14em;}
 .showreel-play{margin-top:14px; padding:10px 18px; border:1px solid var(--accent); border-radius:100px; background:var(--glass); color:var(--text); font:600 14px 'Inter',sans-serif; cursor:pointer;}
 .showreel-play[hidden]{display:none;}
 @media(max-width:860px){
@@ -1025,7 +1024,6 @@ footer{
       <video class="hero-bg" id="heroVideo" poster="showreel-poster-v3.jpg"
              muted loop playsinline preload="none" aria-hidden="true"
              width="720" height="1280"></video>
-      <span class="showreel-label">SHOWREEL · ZORIEUQ MIRANDA</span>
       <button class="showreel-play" id="showreelPlay" type="button" aria-label="Reproducir showreel">▶ Reproducir showreel</button>
     </div>
   </div>
