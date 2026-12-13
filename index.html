@@ -101,6 +101,7 @@ body.menu-open, body.lightbox-open{overflow:hidden;}
 
 a{color:inherit; text-decoration:none;}
 :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px;}
+section[id]:focus{outline:none;}   /* recebe foco so ao chegar por um link do menu */
 
 .display{font-family:'Space Grotesk',sans-serif; font-weight:700; letter-spacing:-0.02em;}
 .mono{font-family:'Space Mono',monospace;}
@@ -1812,6 +1813,21 @@ footer{
   } else {
     document.querySelectorAll('h2.section-title').forEach(el => el.classList.add('line-in'));
   }
+
+  // ========== LINKS INTERNOS SEM # NO ENDEREÇO ==========
+  // Links diretos (zmiranda.com/#cases) continuam valendo: só o clique é tratado.
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if(!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const alvo = document.getElementById(link.getAttribute('href').slice(1));
+    if(!alvo) return;
+    e.preventDefault();
+    alvo.scrollIntoView();
+    // Quem navega pelo teclado continua a partir da seção, como no link nativo.
+    alvo.setAttribute('tabindex', '-1');
+    alvo.focus({ preventScroll: true });
+    history.replaceState(null, '', location.pathname + location.search);
+  });
 
   // ========== MODO CINEMA AO REPRODUZIR VÍDEO ==========
   const cinemaOverlay = document.getElementById('cinemaOverlay');
