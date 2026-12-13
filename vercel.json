@@ -121,6 +121,10 @@
       "dest": "/es.html"
     },
     {
+      "src": "^/links/?$",
+      "dest": "/links.html"
+    },
+    {
       "handle": "filesystem"
     }
   ]
