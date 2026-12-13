@@ -164,6 +164,8 @@ TEXTOS = [
     ("Mixagem de Áudio", "Audio Mixing", "Mixage audio", "Mezcla de Audio"),
     ("Assista no YouTube", "Watch on YouTube", "Voir sur YouTube", "Ver en YouTube"),
     ("Ferramentas que domino", "Tools I master", "Les outils que je maîtrise", "Herramientas que domino"),
+    ("Programas", "Software", "Logiciels", "Software"),
+    ("Equipamento", "Gear", "Matériel", "Equipo"),
     # portfólio
     ("Portfólio", "Portfolio", "Portfolio", "Portafolio"),
     ("Minha Timeline", "My Timelines", "Mes timelines", "Mis Timelines"),
@@ -233,8 +235,6 @@ TRECHOS = [
     ('alt="Minha Timeline ', 'alt="My timeline ', 'alt="Ma timeline ', 'alt="Mi timeline '),
     ('alt="Timeline ', 'alt="Photo ', 'alt="Photo ', 'alt="Foto '),
     ('alt="Logo Busca Busca"', 'alt="Busca Busca logo"', 'alt="Logo Busca Busca"', 'alt="Logo de Busca Busca"'),
-    ('alt="Captação com iPhone"', 'alt="Filming with iPhone"', 'alt="Tournage à l\'iPhone"', 'alt="Grabación con iPhone"'),
-    ('alt="Captação com Android"', 'alt="Filming with Android"', 'alt="Tournage sous Android"', 'alt="Grabación con Android"'),
     ("Retrato ao pôr do sol no Autódromo de Interlagos, com a curva e as arquibancadas ao fundo",
      "Sunset portrait at the Interlagos racetrack, with the bend and grandstands in the background",
      "Portrait au coucher du soleil sur le circuit d'Interlagos, avec le virage et les tribunes en arrière-plan", "Retrato al atardecer en el Autódromo de Interlagos, con la curva y las gradas al fondo"),
