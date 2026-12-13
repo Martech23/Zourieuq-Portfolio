@@ -31,7 +31,6 @@ TEXTOS = [
     ("Mais ads do GuiTank", "More ads for GuiTank", "Autres publicités pour GuiTank", "Más anuncios de GuiTank"),
     ("O que ainda não te contaram sobre o Busca Busca!", "What nobody has told you about Busca Busca!", "Ce qu'on ne vous a pas encore dit sur Busca Busca !", "¡Lo que aún no te han contado sobre Busca Busca!"),
     ("Vídeo que fiz para o BuscaBusca, marketplace brasileiro que reúne lojas, entrega express e cupons em um app só.", "A video I made for BuscaBusca, a Brazilian marketplace bringing together shops, express delivery and coupons in a single app.", "Une vidéo que j'ai réalisée pour BuscaBusca, une marketplace brésilienne qui réunit boutiques, livraison express et coupons dans une seule application.", "Un video que hice para BuscaBusca, un marketplace brasileño que reúne tiendas, entrega exprés y cupones en una sola app."),
-    ("Ver mais no YouTube", "See more on YouTube", "Voir plus sur YouTube", "Ver más en YouTube"),
     ("Assistir no YouTube", "Watch on YouTube", "Regarder sur YouTube", "Ver en YouTube"),
     ("Musical Além das Cortinas", "Além das Cortinas musical", "Comédie musicale Além das Cortinas", "Musical Além das Cortinas"),
     ("Realizei a mixagem de áudio do espetáculo da Cia de Dança Osasco no Mega Dance Musical.", "I did the audio mixing for the Cia de Dança Osasco show at Mega Dance Musical.", "J'ai réalisé le mixage audio du spectacle de la Cia de Dança Osasco au Mega Dance Musical.", "Realicé la mezcla de audio del espectáculo de la Cia de Dança Osasco en el Mega Dance Musical."),
