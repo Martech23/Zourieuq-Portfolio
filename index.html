@@ -850,16 +850,17 @@ footer{
 /* ===== CURSOR CUSTOMIZADO =====
    O cursor nativo so e escondido depois que o JS confirma que o substituto
    esta ativo (classe .custom-cursor no body). Sem isso, uma falha de JS ou um
-   redimensionamento de janela deixaria a pagina sem cursor nenhum. */
+   redimensionamento de janela deixaria a pagina sem cursor nenhum.
+   O z-index fica acima da foto ampliada (100) e do pop-up de saida (120). */
 body.custom-cursor,
-body.custom-cursor a, body.custom-cursor button,
+body.custom-cursor a, body.custom-cursor button, body.custom-cursor input,
 body.custom-cursor .thumb-card, body.custom-cursor .case,
 body.custom-cursor [role="button"]{cursor:none;}
 /* A opacidade troca sem transicao de proposito: o ponto precisa estar visivel
    no mesmo instante em que o cursor nativo some, senao sobra um piscar sem
    cursor nenhum. As transicoes de tamanho, do estado :hover, ficam. */
 .cursor-dot{
-  position:fixed; z-index:90; pointer-events:none;
+  position:fixed; z-index:130; pointer-events:none;
   width:22px; height:27px;
   background:var(--accent);
   clip-path:polygon(0 0, 0 88%, 27% 65%, 45% 100%, 61% 93%, 43% 59%, 80% 59%);
@@ -867,7 +868,7 @@ body.custom-cursor [role="button"]{cursor:none;}
   opacity:0;
 }
 .cursor-ring{
-  position:fixed; z-index:90; pointer-events:none;
+  position:fixed; z-index:130; pointer-events:none;
   width:34px; height:34px; border-radius:50%;
   border:1px solid rgba(133,206,209,0.6);
   transform:translate(-50%,-50%); opacity:0;
