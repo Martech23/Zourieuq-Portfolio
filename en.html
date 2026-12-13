@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zorieuq Miranda | Content Marketing Specialist</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="canonical" href="https://en.zmiranda.com/">
 <link rel="alternate" hreflang="pt-BR" href="https://zmiranda.com/">
 <link rel="alternate" hreflang="en" href="https://en.zmiranda.com/">
@@ -226,26 +226,25 @@ nav{
   border-radius:100px;
   box-shadow:0 12px 40px -18px rgba(0,0,0,0.9);
 }
-.logo svg{height:1.5em; width:auto; flex:none; fill:none; stroke:var(--accent); stroke-width:12; stroke-miterlimit:3;}
+.logo svg{height:1.8em; width:auto; flex:none; fill:none; stroke:currentColor; stroke-width:9; stroke-miterlimit:2;}
+.logo svg path{stroke:var(--accent); stroke-width:9.5;}
 .logo{
   display:flex; align-items:center; gap:.65em;
   font-family:'Space Grotesk',sans-serif; font-weight:700;
   font-size:1.02rem; letter-spacing:0.02em; white-space:nowrap; z-index:52;
 }
 .nav-links{
-  display:flex; gap:15px; font-size:13.5px;
-  /* Um tom acima do --muted: sobre o fundo proprio da barra, o --muted dava
-     4,32:1 — logo abaixo do minimo de 4,5:1 para texto pequeno. */
-  color:#A79E8C;
+  display:flex; gap:30px; font-size:15px; white-space:nowrap;
+  color:#D3CCBF;
   min-width:0; overflow:hidden;   /* nunca empurrar a largura do documento */
 }
-.nav-links a{transition:color 0.2s;}
+.nav-links a{padding:6px 0; border-bottom:2px solid transparent; transition:color 0.2s, border-color 0.2s;}
 .nav-links a:hover{color:var(--text);}
-.nav-links a.active{color:var(--accent);}
+.nav-links a.active{color:var(--text); border-color:var(--accent);}
 .nav-cta{
   background:linear-gradient(100deg, #D2F3EE, #85CED1 45%, #62B5BC);
-  color:var(--ink); padding:10px 20px; border-radius:100px;
-  font-size:13px; font-weight:600; white-space:nowrap;
+  color:var(--ink); padding:12px 22px; border-radius:100px;
+  font-size:14px; font-weight:600; white-space:nowrap;
   box-shadow:0 6px 22px -8px rgba(133,206,209,0.75);
   transition:transform 0.2s, box-shadow 0.2s;
 }
@@ -267,27 +266,19 @@ nav{
 .hamburger[aria-expanded="true"] span:nth-child(2){opacity:0;}
 .hamburger[aria-expanded="true"] span:nth-child(3){transform:translate(-50%,-50%) rotate(-45deg);}
 
-/* A nav tem 9 links. Cada faixa abaixo foi medida no navegador: a largura de
-   viewport em que logo + links + "Falar agora" ainda cabem inteiros, com
-   folga para diferencas de metrica da fonte. Abaixo da ultima faixa nao ha
-   tamanho legivel em que os 9 caibam, e a barra vira hamburguer. */
-@media(max-width:1200px){            /* cabem a partir de ~1000px */
-  .nav-links{gap:14px; font-size:12.5px;}
+/* Cada faixa abaixo foi medida no navegador, nos quatro idiomas: logo + 6 links
+   + botao cabem inteiros. Abaixo da ultima, a barra vira hamburguer. */
+@media(max-width:1080px){
+  .nav-links{gap:20px; font-size:14px;}
   .logo{font-size:0.92rem;}
   nav{padding:11px 11px 11px 20px; gap:14px;}
 }
-@media(max-width:1080px){            /* cabem a partir de ~991px */
-  .nav-links{gap:10px; font-size:11.5px;}
+@media(max-width:940px){
+  .nav-links{gap:15px; font-size:13.5px;}
   .logo{font-size:0.84rem;}
-  nav{padding:9px 9px 9px 16px; gap:10px;}
+  .nav-cta{font-size:13px; padding:10px 16px;}
 }
-@media(max-width:990px){             /* cabem a partir de ~911px */
-  .nav-links{gap:9px; font-size:11px;}
-  .logo{font-size:0.80rem;}
-  nav{padding:8px 8px 8px 14px; gap:9px;}
-  .nav-cta{font-size:10.5px; padding:7px 12px;}
-}
-@media(max-width:910px){
+@media(max-width:860px){
   .nav-links, .nav-cta{display:none;}
   .hamburger{display:block;}
   nav{padding:10px 10px 10px 22px; gap:20px;}
@@ -319,8 +310,8 @@ body.menu-open nav{background:rgba(20,18,16,0.72);}
 }
 .mobile-menu a{
   font-family:'Space Grotesk',sans-serif; font-weight:500;
-  font-size:clamp(1.35rem,5vw,1.8rem); letter-spacing:-0.01em;
-  color:var(--muted); padding:9px 20px; transition:color 0.2s;
+  font-size:clamp(1.5rem,7vw,1.9rem); letter-spacing:-0.01em;
+  color:#D3CCBF; padding:12px 20px; transition:color 0.2s;
 }
 .mobile-menu a:hover, .mobile-menu a:focus-visible{color:var(--text);}
 .mobile-menu .nav-cta-mobile{
@@ -968,17 +959,14 @@ footer{
 
 <header>
   <nav>
-    <a href="#top" class="logo"><svg viewBox="0 6 117 77" aria-hidden="true"><path d="M10 24H48L12 76H58V24L84 55L110 24V76"/></svg>ZORIEUQ MIRANDA</a>
+    <a href="#top" class="logo"><svg viewBox="5 5 91 86" aria-hidden="true"><circle cx="48" cy="48" r="38"/><path d="M35 34H62L37 62H95"/></svg>ZORIEUQ MIRANDA</a>
 
     <div class="nav-links">
       <a href="#objetivo">About</a>
       <a href="#cases">Work</a>
-      <a href="#porque">Why me</a>
-      <a href="#competencias">Skills</a>
-      <a href="#ferramentas">Tools</a>
-      <a href="#trabalhos">Timelines</a>
-      <a href="#trabalhos-fotograficos">Photography</a>
+      <a href="#competencias">Services</a>
       <a href="#videos">Videos</a>
+      <a href="#trabalhos-fotograficos">Photography</a>
       <a href="#thumbdesigner">Thumbnails</a>
     </div>
 
@@ -996,12 +984,9 @@ footer{
 <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu">
   <a href="#objetivo">About</a>
   <a href="#cases">Work</a>
-  <a href="#porque">Why me</a>
-  <a href="#competencias">Skills</a>
-  <a href="#ferramentas">Tools</a>
-  <a href="#trabalhos">Timelines</a>
-  <a href="#trabalhos-fotograficos">Photography</a>
+  <a href="#competencias">Services</a>
   <a href="#videos">Videos</a>
+  <a href="#trabalhos-fotograficos">Photography</a>
   <a href="#thumbdesigner">Thumbnails</a>
   <a href="#contato" class="nav-cta-mobile">Let's talk</a>
 </div>
@@ -1718,14 +1703,15 @@ footer{
 
   // ========== NAV LINK ATIVO CONFORME SEÇÃO ==========
   const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-  const sections = Array.from(navLinks).map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  // Observa todas: nas secoes fora do menu, nenhum item fica marcado.
+  const sections = document.querySelectorAll('section[id]');
   if('IntersectionObserver' in window && sections.length){
     const navObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         const link = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-        if(!link || !entry.isIntersecting) return;
+        if(!entry.isIntersecting) return;
         navLinks.forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
+        if(link) link.classList.add('active');
       });
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
     sections.forEach(sec => navObserver.observe(sec));
