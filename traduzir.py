@@ -22,6 +22,7 @@ TEXTOS = [
     ("Backstage de Felipe Araújo", "Backstage with Felipe Araújo", "Backstage de Felipe Araújo", "Backstage de Felipe Araújo"),
     ("Publi Manual", "Manual sponsored video", "Publicité Manual", "Publicidad Manual"),
     ("Quarto do Pedrinho com Pkllipe e Marcela", "Pedrinho's bedroom with Pkllipe and Marcela", "La chambre de Pedrinho avec Pkllipe et Marcela", "El cuarto de Pedrinho con Pkllipe y Marcela"),
+    ("Publi Marcenaria Brasileira", "Marcenaria Brasileira sponsored video", "Publicité Marcenaria Brasileira", "Publicidad Marcenaria Brasileira"),
     ("Ads de Renata Pacheco", "Ads for Renata Pacheco", "Publicités pour Renata Pacheco", "Anuncios de Renata Pacheco"),
     ("24H Food EUA", "24H Food USA", "24H Food États-Unis", "24H Food EE. UU."),
     ("Colab Almanaque SOS", "Almanaque SOS collab", "Collab Almanaque SOS", "Colab Almanaque SOS"),

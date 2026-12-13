@@ -722,6 +722,7 @@ picture{display:contents;}
   box-shadow:0 22px 55px -26px rgba(98,181,188,0.75);
 }
 .video-slot iframe{width:100%; height:100%; border:0;}
+.video-slot video{width:100%; height:100%; border:0; object-fit:cover; background:#000;}
 .video-slot img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
 /* Quase todos os videos sao verticais (Shorts): cartao 9:16 com o nome embaixo. */
 .video-carousel .video-item{flex:0 0 auto; width:214px; margin:0;}
@@ -1379,6 +1380,10 @@ body.menu-open .back-to-top{opacity:0; visibility:hidden;}
           <figcaption>El cuarto de Pedrinho con Pkllipe y Marcela</figcaption>
         </figure>
         <figure class="video-item">
+          <div class="video-slot" data-video-src="video-marcenaria.mp4" data-poster="video-marcenaria.webp"><img src="video-marcenaria.webp" alt="" loading="lazy" width="480" height="854"></div>
+          <figcaption>Publicidad Marcenaria Brasileira</figcaption>
+        </figure>
+        <figure class="video-item">
           <div class="video-slot" data-yt-id="oDEey--M8rY"><img src="video-oDEey--M8rY.webp" alt="" loading="lazy" width="480" height="853"></div>
           <figcaption>Anuncios de Renata Pacheco</figcaption>
         </figure>
@@ -1606,7 +1611,7 @@ body.menu-open .back-to-top{opacity:0; visibility:hidden;}
   ligarCarrossel('videoGridCinegrafista', '.car-prev-video', '.car-next-video');
 
   // ========== YOUTUBE FACADE (carrega o player só no clique) ==========
-  document.querySelectorAll('.video-slot[data-yt-id]').forEach(slot => {
+  document.querySelectorAll('.video-slot[data-yt-id], .video-slot[data-video-src]').forEach(slot => {
     const videoId = slot.dataset.ytId;
     const facade = document.createElement('div');
     facade.className = 'yt-facade';
@@ -1618,19 +1623,35 @@ body.menu-open .back-to-top{opacity:0; visibility:hidden;}
     slot.setAttribute('aria-label', 'Reproducir video' + ': ' + titulo);
 
     function loadVideo(){
-      const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`;
-      iframe.title = titulo;
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      iframe.allowFullscreen = true;
+      let player;
+      if(slot.dataset.videoSrc){
+        // Video hospedado no proprio site: player nativo, sem YouTube.
+        player = document.createElement('video');
+        player.src = slot.dataset.videoSrc;
+        if(slot.dataset.poster) player.poster = slot.dataset.poster;
+        player.controls = true;
+        player.autoplay = true;
+        player.playsInline = true;
+        player.setAttribute('playsinline', '');
+        player.title = titulo;
+      } else {
+        player = document.createElement('iframe');
+        player.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`;
+        player.title = titulo;
+        player.loading = 'lazy';
+        player.referrerPolicy = 'strict-origin-when-cross-origin';
+        player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        player.allowFullscreen = true;
+      }
       slot.innerHTML = '';
-      slot.appendChild(iframe);
+      slot.appendChild(player);
       slot.removeAttribute('role');
       slot.removeAttribute('tabindex');
       slot.removeAttribute('aria-label');
       slot.classList.add('is-playing');
+      // O autoplay com som so vale enquanto o clique do visitante esta valendo;
+      // se o navegador recusar, os controles ficam ali para ele apertar play.
+      if(player.play) player.play().catch(() => {});
       ativarModoCinema(slot);
     }
 
