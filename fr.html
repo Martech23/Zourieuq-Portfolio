@@ -814,7 +814,10 @@ footer{
   -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px);
   display:none; align-items:center; justify-content:center; padding:24px;
 }
-.lightbox.open{display:flex;}
+.lightbox.open{display:flex; animation:lightbox-fundo 0.2s ease-out;}
+.lightbox.open img{animation:lightbox-foto 0.25s ease-out;}
+@keyframes lightbox-fundo{from{opacity:0;}}
+@keyframes lightbox-foto{from{transform:scale(0.97);}}
 .lightbox img{
   max-width:92vw; max-height:88vh; object-fit:contain; border-radius:14px;
   border:1px solid var(--glass-line);
@@ -827,11 +830,6 @@ footer{
 }
 .lightbox-close:hover{border-color:var(--accent); color:var(--accent);}
 @media(max-width:600px){ .lightbox-close{top:14px; right:14px;} }
-
-.shutter-flash{position:fixed; inset:0; z-index:110; pointer-events:none; background:#fff; opacity:0;}
-.shutter-flash.flash{animation:shutter-pop 0.35s ease-out;}
-@keyframes shutter-pop{0%{opacity:0;} 15%{opacity:0.8;} 100%{opacity:0;}}
-@media (prefers-reduced-motion: reduce){ .shutter-flash.flash{animation:none;} }
 
 /* ===== MODO CINEMA =====
    z-index acima do header (50) e do menu (51), senao o cabecalho continuaria
@@ -954,7 +952,6 @@ footer{
 </div>
 <div class="grain"></div>
 <div class="scroll-progress" id="scrollProgress"></div>
-<div class="shutter-flash" id="shutterFlash"></div>
 <div class="cinema-overlay" id="cinemaOverlay"></div>
 
 <header>
@@ -1606,7 +1603,6 @@ footer{
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.classList.add('lightbox-open');
     lightboxClose.focus();
-    dispararFlash();
   }
   function fecharLightbox(){
     if(!lightbox.classList.contains('open')) return;
@@ -1810,15 +1806,6 @@ footer{
     document.querySelectorAll('h2.section-title').forEach(el => titleObserver.observe(el));
   } else {
     document.querySelectorAll('h2.section-title').forEach(el => el.classList.add('line-in'));
-  }
-
-  // ========== FLASH DE OBTURADOR AO ABRIR O LIGHTBOX ==========
-  const shutterFlash = document.getElementById('shutterFlash');
-  function dispararFlash(){
-    if(reduceMotion || !shutterFlash) return;
-    shutterFlash.classList.remove('flash');
-    void shutterFlash.offsetWidth;
-    shutterFlash.classList.add('flash');
   }
 
   // ========== MODO CINEMA AO REPRODUZIR VÍDEO ==========
