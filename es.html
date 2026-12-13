@@ -149,7 +149,7 @@ section{padding:104px 0; position:relative; z-index:1;}
    .surface-fx  -> + desfoque real do fundo (caro, reservado aos paineis maiores) */
 nav, .card, .comp, .tool, .case, .stat, .destaque-card,
 .soft-badge, .car-slot, .video-slot, .thumb-card,
-.btn-secondary, .car-btn, .lightbox-close, .back-to-top, .hamburger{
+.btn-secondary, .car-btn, .lightbox-close, .hamburger{
   background:var(--glass);
   border:1px solid var(--glass-line-soft);
   border-radius:var(--r);
@@ -800,15 +800,22 @@ footer{
 }
 
 .back-to-top{
-  position:fixed; right:20px; bottom:20px; z-index:55;
-  width:46px; height:46px; border-radius:50%;
-  color:var(--text); display:flex; align-items:center; justify-content:center;
-  cursor:pointer; font-size:1.1rem;
+  position:fixed; right:20px; bottom:calc(20px + env(safe-area-inset-bottom, 0px)); z-index:55;
+  width:52px; height:52px; padding:0; border:0; border-radius:50%;
+  background:#14201F; color:var(--accent); cursor:pointer;
+  box-shadow:0 10px 28px -8px rgba(0,0,0,0.85);
   opacity:0; visibility:hidden; transform:translateY(10px);
-  transition:opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, border-color 0.2s ease;
+  transition:opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background 0.2s ease, color 0.2s ease;
 }
+.back-to-top svg{display:block; width:100%; height:100%; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round;}
+.back-to-top .trilho{stroke-width:2.5; opacity:0.22;}
+/* O anel se completa conforme a pagina e lida: --lido vai de 0 a 1 no scroll. */
+.back-to-top .anel{stroke-width:2.5; stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--lido, 0)); transform:rotate(-90deg); transform-origin:center;}
+.back-to-top .seta{stroke-width:2.6; transition:transform 0.2s ease;}
 .back-to-top.show{opacity:1; visibility:visible; transform:translateY(0);}
-.back-to-top:hover{border-color:var(--accent); color:var(--accent);}
+.back-to-top:hover{background:var(--accent); color:var(--ink);}
+.back-to-top:hover .seta{transform:translateY(-2px);}
+body.menu-open .back-to-top{opacity:0; visibility:hidden;}
 
 /* ===== LIGHTBOX ===== */
 .lightbox{
@@ -1411,7 +1418,7 @@ footer{
   </div>
 </footer>
 
-<button class="back-to-top" id="backToTop" aria-label="Volver arriba">↑</button>
+<button class="back-to-top" id="backToTop" aria-label="Volver arriba"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="trilho" cx="26" cy="26" r="24"/><circle class="anel" cx="26" cy="26" r="24" pathLength="1"/><path class="seta" d="M26 35V18M18.5 25L26 17.5L33.5 25"/></svg></button>
 
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">×</button>
@@ -1683,6 +1690,7 @@ footer{
     const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
     scrollProgress.style.width = pct + '%';
     backToTop.classList.toggle('show', window.scrollY > 600);
+    backToTop.style.setProperty('--lido', Math.min(pct / 100, 1).toFixed(3));
     // Desloca o gradiente irisado conforme a página desce: o dourado do título
     // e as bordas de vidro mudam de matiz ao longo da rolagem.
     if(!reduceMotion){
