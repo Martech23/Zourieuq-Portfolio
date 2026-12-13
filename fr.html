@@ -735,6 +735,11 @@ picture{display:contents;}
 .video-destaque h3{font:700 1.5rem/1.25 'Space Grotesk',sans-serif; margin:0 0 10px;}
 .video-destaque p{color:#A79E8C; margin:0 0 22px;}
 .video-destaque .btn-secondary{display:inline-block;}
+/* O segundo destaque entra com a imagem do outro lado, para os dois nao
+   ficarem com a mesma cara um embaixo do outro. */
+.video-destaque.inverso{margin-top:52px; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);}
+.video-destaque.inverso .video-slot{order:2;}
+.video-destaque.inverso > div:last-child{order:1;}
 .yt-facade{
   position:absolute; inset:0; width:100%; height:100%;
   display:flex; align-items:center; justify-content:center;
@@ -765,6 +770,9 @@ picture{display:contents;}
   .carousel{flex:1; min-width:0; margin:0 -24px; padding-left:24px; padding-right:24px; scroll-padding:0 24px; gap:14px;}
   .video-carousel .video-item{width:60vw;}
   .video-destaque{grid-template-columns:minmax(0,1fr); gap:20px; margin:36px 0 0;}
+  .video-destaque.inverso{margin-top:40px; grid-template-columns:minmax(0,1fr);}
+  .video-destaque.inverso .video-slot{order:0;}
+  .video-destaque.inverso > div:last-child{order:0;}
 }
 
 /* ===== THUMBDESIGNER ===== */
@@ -1357,6 +1365,14 @@ body.menu-open .back-to-top{opacity:0; visibility:hidden;}
         <h3>Ce qu'on ne vous a pas encore dit sur Busca Busca !</h3>
         <p>Vidéo complète sur la chaîne YouTube.</p>
         <a href="https://www.youtube.com/@ZorieuqMiranda" target="_blank" rel="noopener" class="btn-secondary">Voir plus sur YouTube</a>
+      </div>
+    </div>
+    <div class="video-destaque video-item inverso">
+      <div class="video-slot" data-yt-id="KdPB2PmaMzM"><img src="video-KdPB2PmaMzM.webp" alt="" loading="lazy" width="960" height="540"></div>
+      <div>
+        <h3>Comédie musicale Além das Cortinas</h3>
+        <p>Captation du spectacle de la Cia de Dança Osasco au Mega Dance Musical.</p>
+        <a href="https://www.youtube.com/watch?v=KdPB2PmaMzM" target="_blank" rel="noopener" class="btn-secondary">Regarder sur YouTube</a>
       </div>
     </div>
     <noscript>
