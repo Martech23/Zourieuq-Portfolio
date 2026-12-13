@@ -34,7 +34,7 @@ TEXTOS = [
     ("Ver mais no YouTube", "See more on YouTube", "Voir plus sur YouTube", "Ver más en YouTube"),
     ("Assistir no YouTube", "Watch on YouTube", "Regarder sur YouTube", "Ver en YouTube"),
     ("Musical Além das Cortinas", "Além das Cortinas musical", "Comédie musicale Além das Cortinas", "Musical Além das Cortinas"),
-    ("Registro do espetáculo da Cia de Dança Osasco no Mega Dance Musical.", "Coverage of the Cia de Dança Osasco show at Mega Dance Musical.", "Captation du spectacle de la Cia de Dança Osasco au Mega Dance Musical.", "Registro del espectáculo de la Cia de Dança Osasco en el Mega Dance Musical."),
+    ("Mixagem de áudio do espetáculo da Cia de Dança Osasco no Mega Dance Musical.", "Audio mixing for the Cia de Dança Osasco show at Mega Dance Musical.", "Mixage audio du spectacle de la Cia de Dança Osasco au Mega Dance Musical.", "Mezcla de audio del espectáculo de la Cia de Dança Osasco en el Mega Dance Musical."),
     ("Serviços", "Services", "Services", "Servicios"),
     ("Thumbnails", "Thumbnails", "Miniatures", "Miniaturas"),
     ("Fotografia", "Photography", "Photographie", "Fotografía"),
